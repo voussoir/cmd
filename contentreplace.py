@@ -119,7 +119,7 @@ def main(argv):
         dest='do_regex',
         action='store_true',
         help='''
-        If provided, the given replace_from, replace_to will be treated as regex
+        If provided, the given `replace_from`, `replace_to` will be treated as regex
         strings. If not provided, we use regular str.replace.
         ''',
     )
