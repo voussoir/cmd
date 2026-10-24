@@ -241,7 +241,7 @@ def q_argparse(args):
         return 0
 
 @operatornotify.main_decorator(subject='q.py', notify_every_line=True)
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description='''
         This program is used to process so-called "queuefiles".

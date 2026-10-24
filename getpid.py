@@ -15,7 +15,7 @@ def getpid_argparse(args):
         print(pid)
     return status
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

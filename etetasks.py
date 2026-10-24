@@ -22,7 +22,7 @@ from voussoirkit import pipeable
 from voussoirkit import timetools
 from voussoirkit import vlogging
 
-log = vlogging.getLogger(__name__, '')
+log = vlogging.getLogger(__name__, 'etetasks')
 
 PRODID = 'voussoir/pytasks'
 
@@ -94,7 +94,7 @@ def make_tasks_argparse(args):
     publish_items(items)
     return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser()
     subparsers = parser.add_subparsers()

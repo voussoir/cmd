@@ -24,7 +24,7 @@ def blankimage_argparse(args):
 
     return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

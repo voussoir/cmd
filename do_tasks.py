@@ -52,7 +52,7 @@ def do_tasks_argparse(args):
     return do_tasks_forever()
 
 @operatornotify.main_decorator(subject='do_tasks')
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
 

@@ -299,8 +299,9 @@ def gitcheckup_argparse(args):
         sys.stdout.write(f'{exc.cmd} exited with status {exc.returncode}\n')
         sys.stdout.write(exc.output.decode())
         return 1
+    return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

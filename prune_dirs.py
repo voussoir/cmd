@@ -36,7 +36,7 @@ def prune_dirs(starting):
 def prune_dirs_argparse(args):
     return prune_dirs(args.starting)
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

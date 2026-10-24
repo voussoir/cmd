@@ -5,6 +5,8 @@ from voussoirkit import betterhelp
 from voussoirkit import networktools
 from voussoirkit import vlogging
 
+log = vlogging.getLogger(__name__, 'wait_for_internet')
+
 def wait_for_internet_argparse(args):
     try:
         networktools.wait_for_internet(timeout=args.timeout)
@@ -12,7 +14,7 @@ def wait_for_internet_argparse(args):
     except networktools.NoInternet:
         return 1
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

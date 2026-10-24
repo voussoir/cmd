@@ -22,7 +22,7 @@ def imagesequence_to_images_argparse(args):
             image.save(this_png.absolute_path)
     return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

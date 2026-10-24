@@ -78,7 +78,7 @@ def stitch_argparse(args):
     final_image.save(output_file.absolute_path)
     return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
 

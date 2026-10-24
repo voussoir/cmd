@@ -143,7 +143,7 @@ def getcrx_argparse(args):
     return return_status
 
 @operatornotify.main_decorator(subject='getcrx')
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser()
 

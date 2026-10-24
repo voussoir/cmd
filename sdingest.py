@@ -62,7 +62,7 @@ def sdingest_all():
 def sdingest_argparse(args):
     return sdingest_all()
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

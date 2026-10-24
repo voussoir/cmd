@@ -23,7 +23,7 @@ def reserve_disk_space_argparse(args):
         log.fatal('Only %s available out of %s.', free, reserve)
         return 1
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

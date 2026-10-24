@@ -481,7 +481,7 @@ def rarpar_argparse(args):
         return 1
 
 @operatornotify.main_decorator(subject='rarpar.py')
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
 

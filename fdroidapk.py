@@ -123,7 +123,7 @@ def fpk_argparse(args):
     return return_status
 
 @operatornotify.main_decorator(subject='fdroidapk.py')
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description='F-Droid APK downloader.')
 

@@ -77,7 +77,7 @@ def rejpg_argparse(args):
     log.info('Remaining are %s.', bytestring.bytestring(remaining_size))
     return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
 

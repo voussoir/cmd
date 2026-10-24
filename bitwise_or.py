@@ -53,7 +53,7 @@ def bitwise_or_argparse(args):
         output_handle.write(chunk.to_bytes(length, 'big'))
     pipeable.stdout(output.absolute_path)
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

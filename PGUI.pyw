@@ -142,7 +142,7 @@ class PGUILauncher(tkinter.Frame):
     def quit(self, *args):
         return super().quit()
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     root = tkinter.Tk()
     root.withdraw()

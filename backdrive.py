@@ -434,7 +434,7 @@ def stale_argparse(args):
     return 0
 
 @operatornotify.main_decorator(subject='backdrive')
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     try:
         import backdrive_config

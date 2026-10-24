@@ -307,7 +307,7 @@ def search_argparse(args):
         print('You did not supply any search terms.')
         return 1
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log, log_return_level=None)
 def main(argv):
     parser = argparse.ArgumentParser()
 

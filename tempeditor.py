@@ -70,7 +70,7 @@ def tempeditor_argparse(args):
         log.fatal(f'Command {exc.args[0]} returned status {exc.args[1]}.')
         return 1
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

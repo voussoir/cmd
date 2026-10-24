@@ -60,7 +60,7 @@ def ffdecodetest_argparse(args):
         log.info(f'{goods} ok, {bads} failed.')
         return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

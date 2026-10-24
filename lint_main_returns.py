@@ -13,7 +13,7 @@ from voussoirkit import vlogging
 
 log = vlogging.getLogger(__name__, 'lint_main_returns')
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     return_status = 0
 

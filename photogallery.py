@@ -467,7 +467,7 @@ def imagegallery_argparse(args):
     pathclass.Path('gallery.html').open('w', encoding='utf-8').write(html)
     return 0
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(
         description='''

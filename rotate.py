@@ -47,7 +47,7 @@ def rotate_argparse(args):
         pipeable.stdout(newname.absolute_path)
         image.save(newname.absolute_path, exif=exif, quality=args.quality, icc_profile=icc_profile)
 
-@vlogging.main_decorator
+@vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
 
