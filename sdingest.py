@@ -25,7 +25,7 @@ def sdingest_one(folder):
         )
 
 def sdingest_all():
-    dcim = None
+    any_imported = False
     drives = windrives.get_drive_map()
     for (mount, info) in drives.items():
         mount = pathclass.Path(mount)
@@ -38,12 +38,14 @@ def sdingest_all():
             for (old, new) in pairs.items():
                 os.rename(old.absolute_path, new.absolute_path)
             sdingest_one(panasonic)
+            any_imported = True
             continue
 
         # Most cameras
         dcim = mount.with_child('DCIM')
         if dcim.is_folder:
             sdingest_one(dcim)
+            any_imported = True
             continue
 
         # Sony ICD UX570
@@ -54,10 +56,13 @@ def sdingest_all():
             for (old, new) in pairs.items():
                 os.rename(old.absolute_path, new.absolute_path)
             sdingest_one(folder)
+            any_imported = True
             continue
 
-    if dcim is None:
+    if not any_imported:
+        log.warning('Found nothing to import.')
         return 1
+    return 0
 
 def sdingest_argparse(args):
     return sdingest_all()
