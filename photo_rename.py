@@ -238,6 +238,8 @@ def photo_rename_argparse(args):
     for (old, new) in pairs.items():
         os.rename(old.absolute_path, new.absolute_path)
 
+    return 0
+
 @vlogging.main_decorator(log=log)
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
