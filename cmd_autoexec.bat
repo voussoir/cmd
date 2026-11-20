@@ -15,4 +15,6 @@ doskey gp=git push $*
 doskey gpa=git_push_all $*
 doskey gfa=git fetch --all
 doskey gg=start git gui $*
+doskey go=git o
+doskey gon=git on
 doskey setlatest=rmdir __latest $T mklink /j __latest $*
