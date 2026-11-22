@@ -2,6 +2,8 @@
     email = git@voussoir.net
     name = Ethan Dalool
     signingkey = 5F7554F8C26DACCB
+[core]
+    safecrlf = false
 [alias]
     o = log --graph --oneline --decorate --all
     on = log --graph --oneline --decorate @{u}~1..HEAD
