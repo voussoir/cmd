@@ -6,6 +6,7 @@
     o = log --graph --oneline --decorate --all
     on = log --graph --oneline --decorate @{u}~1..HEAD
     om = log --graph --oneline --decorate HEAD~1..@{u}
+    ot = log --graph --oneline --decorate --all --since=midnight
     upstream = clone --origin upstream
 [init]
     defaultBranch = master

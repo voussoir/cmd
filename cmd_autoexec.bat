@@ -17,4 +17,5 @@ doskey gfa=git fetch --all
 doskey gg=start git-gui $*
 doskey go=git o
 doskey gon=git on
+doskey got=git ot
 doskey setlatest=rmdir __latest $T mklink /j __latest $*
