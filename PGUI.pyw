@@ -72,7 +72,7 @@ class PGUILauncher(tkinter.Frame):
         # own frame element. Thanks Kevin
         # https://stackoverflow.com/a/51823093/5430534
         self.filter_var = tkinter.StringVar()
-        self.filter_var.trace('w', self.filter)
+        self.filter_var.trace_add('write', self.filter)
         self.upper_frame = tkinter.Frame(self, bg=ENTRY_BG)
         self.filter_entry = tkinter.Entry(
             self.upper_frame,
