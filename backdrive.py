@@ -65,7 +65,6 @@ CREATE INDEX IF NOT EXISTS index_files_sha256 on files(sha256);
 ----------------------------------------------------------------------------------------------------
 COMMIT;
 '''
-SQL_COLUMNS = sqlhelpers.extract_table_column_map(DB_INIT)
 
 class BackdriveDB:
     def __init__(self, path, *, create):
