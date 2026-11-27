@@ -1,12 +1,12 @@
 import argparse
 import sys
-import winshell
+import winshell # pip install winshell, pywin32
 
 from voussoirkit import betterhelp
 from voussoirkit import pathclass
 from voussoirkit import subproctools
 
-def shortcut(lnk_name, target, start_in=None, icon=None):
+def make_shortcut(lnk_name, target, start_in=None, icon=None):
     lnk = pathclass.Path(lnk_name)
     if lnk.extension != 'lnk':
         lnk = lnk.add_extension('lnk')
@@ -39,8 +39,15 @@ def shortcut(lnk_name, target, start_in=None, icon=None):
     return lnk
 
 def shortcut_argparse(args):
+    if not args.target:
+        lnk = pathclass.Path(args.lnk_name)
+        lnk.assert_is_file()
+        shortcut = winshell.Shortcut(lnk.absolute_path)
+        print(shortcut.path)
+        return 0
+
     try:
-        lnk = shortcut(
+        lnk = make_shortcut(
             lnk_name=args.lnk_name,
             target=args.target,
             start_in=args.start_in,
@@ -53,7 +60,10 @@ def shortcut_argparse(args):
         return 1
 
 def main(argv):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='''
+    This program creates Windows shortcut (.lnk) files.
+    ''')
+
     parser.examples = [
         'game.lnk --icon game.ico -- javaw.exe -jar game.jar',
         'game.lnk --icon game.ico -- 4 8 6',
@@ -67,13 +77,16 @@ def main(argv):
     )
     parser.add_argument(
         'target',
-        nargs='+',
+        nargs='*',
         help='''
         The filepath of the target file and any additional arguments separated
         by spaces. If you want to include an argument that starts with hyphens,
         consider putting this last and use `--` to indicate the end of named
         arguments, since they might otherwise be mistaken for arguments to this
         program.
+
+        If this argument is not provided, then the program just reads the
+        shortcut that currently exists at `lnk_name` and prints its target path.
         ''',
     )
     parser.add_argument(
