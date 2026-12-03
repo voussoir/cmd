@@ -1,2 +1,2 @@
 @echo off
-git remote | eval !i "f'git push {x} master %*'" | do_cmd
+git remote | eval !i "f'git push {x} %*'" | do_cmd
