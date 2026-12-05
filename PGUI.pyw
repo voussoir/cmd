@@ -18,6 +18,8 @@ BUTTON_BG_HIGHLIGHT = '#00aa00'
 FOLDER_EMOJI = '\U0001F4C1'
 
 PGUI_FOLDER = pathclass.Path(__file__).parent.with_child('PGUI')
+if not PGUI_FOLDER.is_folder:
+    PGUI_FOLDER = pathclass.Path(os.getenv('USERPROFILE')).with_child('PGUI')
 
 def load_programs():
     log.debug('Loading programs from %s.', PGUI_FOLDER.absolute_path)
