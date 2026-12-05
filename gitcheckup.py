@@ -76,6 +76,8 @@ def read_directories_file():
     Raise NoConfigFile if it does not exist.
     '''
     directories_file = pathclass.Path(__file__).parent.with_child('gitcheckup.txt')
+    if not directories_file.is_file:
+        directories_file = pathclass.Path(os.getenv('USERPROFILE')).with_child('gitcheckup.txt')
 
     try:
         directories = directories_file.readlines('r', encoding='utf-8')

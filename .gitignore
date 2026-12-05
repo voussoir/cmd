@@ -1,4 +1,3 @@
-gitcheckup.txt
 .stfolder/*
 # Golang vendored dependencies
 vendor
