@@ -497,7 +497,7 @@ def main(argv):
         help='''
         Split rars into volumes of this many megabytes. Should be:
         - An integer number of megabytes, or
-        - A percentage "X%" to calculate volumes as X% of the file size, down to
+        - A percentage "X%%" to calculate volumes as X%% of the file size, down to
           a 1 MB minimum, or
         - A string "min(A, B)" or "max(A, B)" where A and B follow the above rules.
         ''',
@@ -506,7 +506,7 @@ def main(argv):
         '--rec',
         type=int,
         help='''
-        An integer to generate X% recovery record in the rars.
+        An integer to generate X%% recovery record in the rars.
         See winrar documentation for information about recovery records.
         ''',
     )
@@ -514,10 +514,10 @@ def main(argv):
         '--rev',
         type=int,
         help='''
-        An integer to generate X% recovery volumes.
+        An integer to generate X%% recovery volumes.
         Note that winrar's behavior is the number of revs will always be less than
         the number of rars. If you don't split volumes, you will have 1 rar and
-        thus 0 revs even if you ask for 100% rev.
+        thus 0 revs even if you ask for 100%% rev.
         See winrar documentation for information about recovery volumes.
         ''',
     )
@@ -525,7 +525,7 @@ def main(argv):
         '--par',
         type=int,
         help='''
-        A number to generate X% recovery with par2.
+        A number to generate X%% recovery with par2.
         ''',
     )
     parser.add_argument(
