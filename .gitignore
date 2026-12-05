@@ -1,3 +1,5 @@
-.stfolder/*
+# Syncthing
+.stfolder
+
 # Golang vendored dependencies
 vendor
