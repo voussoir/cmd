@@ -365,7 +365,7 @@ def main(argv):
         help='''
         Run `git <command>` in each directory. You can use \\- to escape - in your
         git arguments, since they would confuse this program's argparse.
-        If this is used, any --fetch, --pull, --push is ignored.
+        If this is used, any `--fetch`, `--pull`, `--push` is ignored.
         ''',
     )
     parser.add_argument(
