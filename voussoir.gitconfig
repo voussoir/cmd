@@ -12,6 +12,8 @@
     upstream = clone --origin upstream
 [init]
     defaultBranch = master
+[fetch]
+    followRemoteHEAD = never
 [push]
     default = simple
 [credential "helperselector"]
