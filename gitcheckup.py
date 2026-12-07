@@ -15,6 +15,10 @@ log = vlogging.getLogger(__name__, 'gitcheckup')
 
 GIT = winwhich.which('git')
 
+DIRECTORIES_FILE = pathclass.Path(__file__).parent.with_child('gitcheckup.txt')
+if not DIRECTORIES_FILE.is_file:
+    DIRECTORIES_FILE = pathclass.Path(os.getenv('USERPROFILE')).with_child('gitcheckup.txt')
+
 # https://git-scm.com/docs/git-status#_short_format
 # Here is an example of typical `git status --short` output:
 #
@@ -75,12 +79,8 @@ def read_directories_file():
     Return a list of pathclass.Path from the lines of gitcheckup.txt.
     Raise NoConfigFile if it does not exist.
     '''
-    directories_file = pathclass.Path(__file__).parent.with_child('gitcheckup.txt')
-    if not directories_file.is_file:
-        directories_file = pathclass.Path(os.getenv('USERPROFILE')).with_child('gitcheckup.txt')
-
     try:
-        directories = directories_file.readlines('r', encoding='utf-8')
+        directories = DIRECTORIES_FILE.readlines('r', encoding='utf-8')
     except FileNotFoundError as exc:
         raise NoConfigFile(exc.filename) from exc
 
@@ -99,9 +99,7 @@ def write_directories_file(directories):
     directories = [d.correct_case() for d in directories]
     directories = [d.absolute_path for d in directories]
 
-    directories_file = pathclass.Path(__file__).parent.with_child('gitcheckup.txt')
-
-    directories_file.write('w', '\n'.join(directories), encoding='utf-8')
+    DIRECTORIES_FILE.write('w', '\n'.join(directories), encoding='utf-8')
 
 # GIT FUNCTIONS
 ################################################################################
