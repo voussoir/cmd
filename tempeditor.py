@@ -1,4 +1,5 @@
 import argparse
+import oslex
 import os
 import shlex
 import subprocess
@@ -24,7 +25,7 @@ def tempeditor(initial_text=None):
     if not editor:
         raise NoEditor('You do not have an EDITOR variable.')
 
-    command = shlex.split(editor)
+    command = oslex.split(editor)
     command[0] = winwhich.which(command[0])
 
     file = tempfile.TemporaryFile('r+', encoding='utf-8', prefix='tempeditor-', delete=False)
