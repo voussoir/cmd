@@ -2,6 +2,7 @@
     email = git@voussoir.net
     name = Ethan Dalool
     signingkey = 5F7554F8C26DACCB
+    useConfigOnly = true
 [core]
     safecrlf = false
 [alias]
