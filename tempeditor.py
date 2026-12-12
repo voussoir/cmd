@@ -1,16 +1,15 @@
 import argparse
-import oslex
 import os
-import shlex
 import subprocess
 import sys
 import tempfile
 
 from voussoirkit import betterhelp
 from voussoirkit import pipeable
+from voussoirkit import shlex
 from voussoirkit import subproctools
-from voussoirkit import winwhich
 from voussoirkit import vlogging
+from voussoirkit import winwhich
 
 log = vlogging.getLogger(__name__, 'tempeditor')
 
@@ -25,7 +24,7 @@ def tempeditor(initial_text=None):
     if not editor:
         raise NoEditor('You do not have an EDITOR variable.')
 
-    command = oslex.split(editor)
+    command = shlex.split(editor)
     command[0] = winwhich.which(command[0])
 
     file = tempfile.TemporaryFile('r+', encoding='utf-8', prefix='tempeditor-', delete=False)
