@@ -1,0 +1,14 @@
+# Boilerplate gitattributes 2026-12-17
+
+# Modern text editors on Windows are perfectly fine with LF. Standardizing on LF
+# everywhere makes cross-platform syncing with Syncthing more convenient.
+* text=auto eol=lf
+
+# Except these, required by Windows to be CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Some file types that may occasionally trick Git into text, but are binary.
+*.pdf  binary
+
+# Custom specifications below ##################################################
